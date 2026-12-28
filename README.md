@@ -1,0 +1,1 @@
+# ojrat_el_mowasalat
