@@ -1,0 +1,28 @@
+{
+  "id": "cashier",
+  "version": 1,
+  "title": "كاشير سوبر ماركت",
+  "description": "فواتير سريعة وباقي أوراق كبيرة في الطابور",
+  "rounds": [
+    {
+      "stage": 1,
+      "title": "طابور الصباح",
+      "itemsCount": 4,
+      "unitPrice": 15,
+      "payments": [
+        { "label": "عميل 1", "count": 2, "paid": 50 },
+        { "label": "عميل 2", "count": 2, "paid": 100 }
+      ]
+    },
+    {
+      "stage": 2,
+      "title": "ساعة الزحمة",
+      "itemsCount": 6,
+      "unitPrice": 12.5,
+      "payments": [
+        { "label": "عميل 1", "count": 2, "paid": 50 },
+        { "label": "عميل 2", "count": 4, "paid": 200 }
+      ]
+    }
+  ]
+}
