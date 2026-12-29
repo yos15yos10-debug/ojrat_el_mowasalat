@@ -496,14 +496,14 @@ class _MoneyBadge extends StatelessWidget {
         ],
       ),
       child: Text(
-        '${fmtAmount(hand.amount)} $unit',
+        '${fmtAmount(hand.paidAmount)} $unit',
         style: TextStyle(
           color: textCol,
           fontSize: 13,
           fontWeight: FontWeight.w900,
         ),
       ),
-    );
+      );
   }
 }
 
