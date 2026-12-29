@@ -1,6 +1,6 @@
 import 'dart:async';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
 import '../models/currency.dart';
 import '../models/stage_data.dart';
 import '../services/app_state.dart';
@@ -189,7 +189,6 @@ class _PlayScreenState extends State<PlayScreen> {
             ],
           ),
           actions: [
-            // Separate chips ONLY — NO multiplication hint like "6 × 10".
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -275,8 +274,6 @@ class _PlayScreenState extends State<PlayScreen> {
                     ],
                   ),
                 ),
-
-              // Main Microbus Scene with real transparent cartoon hands.
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
@@ -299,7 +296,6 @@ class _PlayScreenState extends State<PlayScreen> {
                                 fit: BoxFit.cover,
                                 alignment: Alignment.center,
                               ),
-                              // Subtle top guidance pill (no math formula).
                               Positioned(
                                 top: 10,
                                 left: 10,
@@ -413,8 +409,6 @@ class _PlayScreenState extends State<PlayScreen> {
                   ),
                 ),
               ),
-
-              // Bottom Numeric Submission Bar — zero math hints!
               Container(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
                 decoration: BoxDecoration(
@@ -494,4 +488,19 @@ class _MoneyBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: border, width: 2.2),
         boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadiu
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Text(
+        '${fmtAmount(hand.amount)} $unit',
+        style: TextStyle(
+          color: textCol,
+          fontSize: 13,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    );
