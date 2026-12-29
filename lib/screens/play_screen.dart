@@ -294,7 +294,7 @@ class _PlayScreenState extends State<PlayScreen> {
                               Image.asset(
                                 'assets/images/bg_microbus_play.jpg',
                                 fit: BoxFit.cover,
-                                alignment: Alignment.center,
+                                alignment: Alignment.center,errorBuilder: (context, error, stack) => Center(child: Text('$error')),
                               ),
                               Positioned(
                                 top: 10,
