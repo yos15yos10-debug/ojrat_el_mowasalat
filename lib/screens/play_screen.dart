@@ -504,3 +504,73 @@ class _MoneyBadge extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _ChangeBubble extends StatelessWidget {
+  final TextEditingController controller;
+  final VoidCallback onConfirm;
+
+  const _ChangeBubble({required this.controller, required this.onConfirm});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE06D1F), width: 1.5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 72,
+            child: TextField(
+              controller: controller,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                isDense: true,
+                hintText: 'الباقي',
+                border: OutlineInputBorder(),
+                contentPadding: EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+              ),
+            ),
+          ),
+          IconButton(
+            onPressed: onConfirm,
+            icon: const Icon(Icons.check_circle, color: Color(0xFF1F8A70)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+class _PlainNumberField extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final Color surface2;
+  final Color border;
+
+  const _PlainNumberField({
+    required this.label,
+    required this.controller,
+    required this.surface2,
+    required this.border,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      keyboardType: TextInputType.number,
+      decoration: InputDecoration(
+        labelText: label,
+        filled: true,
+        fillColor: surface2,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
+  }
+}
