@@ -150,9 +150,25 @@ class SettingsScreen extends StatelessWidget {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: s.triggerStage60Preview,
-                icon: const Icon(Icons.all_inclusive, size: 18),
-                label: const Text('معاينة المرحلة 60'),
+                onPressed: s.completed60
+                    ? null
+                    : () {
+                        final doneCount = (s.unlockedUpTo - 1).clamp(0, 60);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'المشوار اللانهائي يفتح بعد اجتياز 60 مرحلة (تقدّمك: $doneCount / 60)',
+                            ),
+                          ),
+                        );
+                      },
+                icon: Icon(
+                  s.completed60 ? Icons.all_inclusive : Icons.lock_rounded,
+                  size: 18,
+                ),
+                label: Text(
+                  s.completed60 ? '∞ مفتوح' : '∞ مقفل',
+                ),
               ),
             ),
             const SizedBox(width: 8),
