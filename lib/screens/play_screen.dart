@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/currency.dart';
 import '../models/stage_data.dart';
 import '../services/app_state.dart';
@@ -157,6 +157,8 @@ class _PlayScreenState extends State<PlayScreen> {
     final surface = isDark ? const Color(0xFF241E19) : Colors.white;
     final surface2 = isDark ? const Color(0xFF302720) : const Color(0xFFFEF1DC);
     final border = isDark ? const Color(0xFF4B3B2E) : const Color(0xFFE6CCA5);
+    final onSurface = isDark ? const Color(0xFFFFF4E6) : const Color(0xFF241911);
+    final mutedText = isDark ? const Color(0xFFBFA994) : const Color(0xFF755E4A);
     const accent = Color(0xFFE06D1F);
     const okColor = Color(0xFF1F8A70);
 
@@ -168,6 +170,7 @@ class _PlayScreenState extends State<PlayScreen> {
         backgroundColor: isDark ? const Color(0xFF181411) : const Color(0xFFFFF8EE),
         appBar: AppBar(
           backgroundColor: surface,
+          foregroundColor: onSurface,
           elevation: 0,
           scrolledUnderElevation: 0,
           title: Column(
@@ -177,13 +180,17 @@ class _PlayScreenState extends State<PlayScreen> {
                 _scenario.isEndless
                     ? 'المشوار اللانهائي ∞'
                     : 'مرحلة ${_scenario.stageNumber}',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: onSurface,
+                ),
               ),
               Text(
                 '${_scenario.zone.badge} ${_scenario.zone.name}',
                 style: TextStyle(
                   fontSize: 11,
-                  color: isDark ? const Color(0xFFBFA994) : const Color(0xFF755E4A),
+                  color: mutedText,
                 ),
               ),
             ],
@@ -200,7 +207,11 @@ class _PlayScreenState extends State<PlayScreen> {
               child: Center(
                 child: Text(
                   '${_scenario.seatCount} كراسي',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: onSurface,
+                  ),
                 ),
               ),
             ),
@@ -241,16 +252,18 @@ class _PlayScreenState extends State<PlayScreen> {
                                 : _patience > 0.25
                                     ? 'صبر الركاب: يلا يا أسطى!'
                                     : 'صبر الركاب: هيقوموا عليّك!',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
+                              color: onSurface,
                             ),
                           ),
                           Text(
                             '${(_patience * _scenario.timerSeconds).ceil()}ث',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
+                              color: onSurface,
                             ),
                           ),
                         ],
@@ -292,9 +305,18 @@ class _PlayScreenState extends State<PlayScreen> {
                             fit: StackFit.expand,
                             children: [
                               Image.asset(
-                                'assets/images/bg_microbus_play.jpg',
+                                'assets/images/seq_smile.jpg',
                                 fit: BoxFit.cover,
-                                alignment: Alignment.center,errorBuilder: (context, error, stack) => Center(child: Text('$error')),
+                                alignment: const Alignment(0, 0.15),
+                                errorBuilder: (context, error, stack) => Container(
+                                  color: surface2,
+                                  alignment: Alignment.center,
+                                  child: Icon(
+                                    Icons.directions_bus_rounded,
+                                    size: 64,
+                                    color: mutedText,
+                                  ),
+                                ),
                               ),
                               Positioned(
                                 top: 10,
@@ -476,101 +498,4 @@ class _MoneyBadge extends StatelessWidget {
   const _MoneyBadge({required this.hand, required this.unit});
 
   @override
-  Widget build(BuildContext context) {
-    final bg = hand.isHugeBill ? const Color(0xFFFFF2CC) : const Color(0xFFE9F8EF);
-    final border = hand.isHugeBill ? const Color(0xFFD97706) : const Color(0xFF1F8A70);
-    final textCol = hand.isHugeBill ? const Color(0xFF8A3D00) : const Color(0xFF104F3D);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: border, width: 2.2),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black26,
-            blurRadius: 6,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Text(
-        '${fmtAmount(hand.paidAmount)} $unit',
-        style: TextStyle(
-          color: textCol,
-          fontSize: 13,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-      );
-  }
-}
-
-class _ChangeBubble extends StatelessWidget {
-  final TextEditingController controller;
-  final VoidCallback onConfirm;
-
-  const _ChangeBubble({required this.controller, required this.onConfirm});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE06D1F), width: 1.5),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: 72,
-            child: TextField(
-              controller: controller,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                isDense: true,
-                hintText: 'الباقي',
-                border: OutlineInputBorder(),
-                contentPadding: EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-              ),
-            ),
-          ),
-          IconButton(
-            onPressed: onConfirm,
-            icon: const Icon(Icons.check_circle, color: Color(0xFF1F8A70)),
-          ),
-        ],
-      ),
-    );
-  }
-}
-class _PlainNumberField extends StatelessWidget {
-  final String label;
-  final TextEditingController controller;
-  final Color surface2;
-  final Color border;
-
-  const _PlainNumberField({
-    required this.label,
-    required this.controller,
-    required this.surface2,
-    required this.border,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      keyboardType: TextInputType.number,
-      decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: surface2,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
-  }
-}
+  Widget build(BuildConte
