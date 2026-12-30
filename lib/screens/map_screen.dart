@@ -411,7 +411,7 @@ class _MapScreenState extends State<MapScreen>
                       children: [
                         const Expanded(
                           child: Text(
-                            'بعد المرحلة 60 ينكسر الطريق وتلتف الخريطة على شكل ∞',
+                            'المشوار اللانهائي ∞ مقفل — اجتز الـ 60 مرحلة بالكامل لفتحه',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -419,9 +419,18 @@ class _MapScreenState extends State<MapScreen>
                           ),
                         ),
                         const SizedBox(width: 8),
-                        OutlinedButton(
-                          onPressed: s.triggerStage60Preview,
-                          child: const Text('معاينة ∞'),
+                        OutlinedButton.icon(
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'أكمل الـ 60 مرحلة بدون أخطاء لفتح المشوار اللانهائي ∞ (تقدّمك: $doneCount / 60)',
+                                ),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.lock_rounded, size: 16),
+                          label: const Text('مقفل ∞'),
                         ),
                       ],
                     ),
@@ -493,18 +502,3 @@ class _InfinityRoadPainter extends CustomPainter {
 
     for (final metric in path.computeMetrics()) {
       final len = metric.length;
-      const dashLen = 14.0;
-      const gapLen = 16.0;
-      var start = (progress * (dashLen + gapLen)) % (dashLen + gapLen);
-      while (start < len) {
-        final end = math.min(start + dashLen, len);
-        canvas.drawPath(metric.extractPath(start, end), dashPaint);
-        start += dashLen + gapLen;
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _InfinityRoadPainter oldDelegate) =>
-      oldDelegate.progress != progress;
-}
