@@ -6,50 +6,41 @@ on:
     branches:
       - main
 
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v5
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
-      - name: Set up Flutter
+      - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
 
-      - name: Scaffold missing Android files
-        run: |
-          if [ ! -f "android/build.gradle" ] && [ ! -f "android/build.gradle.kts" ]; then
-            flutter create --platforms=android --org com.example.ojrat_el_mowasalat --project-name ojrat_el_mowasalat .
-          fi
-
-      - name: Install dependencies
+      - name: Pub get
         run: flutter pub get
 
-      - name: Install Android NDK cleanly
-        run: |
-          rm -rf /usr/local/lib/android/sdk/ndk/28.2.13676358
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager --install "ndk;28.2.13676358"
-
-      - name: Generate Android launcher icons
-        run: dart run flutter_launcher_icons
-        
-    
-
       - name: Build release APK
-        run: flutter build apk --release
+        run: flutter build apk --release --no-shrink
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ojrat-el-mowasalat-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          
