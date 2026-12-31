@@ -498,4 +498,8 @@ class _MoneyBadge extends StatelessWidget {
   const _MoneyBadge({required this.hand, required this.unit});
 
   @override
-  Widget build(BuildConte
+  Widget build(BuildContext context) {
+    return const SizedBox.shrink();
+  }
+               }
+               
