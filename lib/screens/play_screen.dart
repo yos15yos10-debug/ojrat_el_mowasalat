@@ -503,10 +503,14 @@ class _MoneyBadge extends StatelessWidget {
   }
                }
                class _ChangeBubble extends StatelessWidget {
-  const _ChangeBubble({super.key});
+  final dynamic controller;
+
+  const _ChangeBubble({super.key, this.controller});
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
                }
 class _PlainNumberField extends StatelessWidget {
   final String? label;
