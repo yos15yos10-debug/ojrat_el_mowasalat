@@ -502,3 +502,10 @@ class _InfinityRoadPainter extends CustomPainter {
 
     for (final metric in path.computeMetrics()) {
       final len = metric.length;
+          }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+}
+
